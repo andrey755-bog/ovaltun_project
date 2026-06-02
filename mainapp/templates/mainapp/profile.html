@@ -1,0 +1,161 @@
+{% extends 'mainapp/base.html' %}
+{% load static %}
+
+{% block title %}Личный кабинет — ОВалтун{% endblock %}
+
+{% block extra_css %}
+<style>
+  .profile-container {
+    display: flex;
+    gap: 40px;
+    margin: 50px 0;
+  }
+  .profile-sidebar {
+    width: 280px;
+    background: #F8FAFE;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+  }
+  .profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    overflow: hidden;
+    background: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #21AAFF;
+  }
+  .profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .profile-avatar .no-avatar {
+    font-size: 48px;
+  }
+  .profile-content {
+    flex: 1;
+  }
+  .profile-content h2 {
+    margin-bottom: 20px;
+  }
+  .order-card {
+    background: #F8FAFE;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .order-status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+  .order-status.new { background: #FEF3C7; color: #D97706; }
+  .order-status.processing { background: #DBEAFE; color: #2563EB; }
+  .order-status.paid { background: #D1FAE5; color: #059669; }
+  .order-status.delivered { background: #E0E7FF; color: #4F46E5; }
+  .order-status.completed { background: #D1FAE5; color: #059669; }
+  .order-status.cancelled { background: #FEE2E2; color: #DC2626; }
+  
+  .btn-secondary {
+    background: #F2F6FF;
+    color: #293C5A;
+    padding: 10px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 10px;
+  }
+  .btn-secondary:hover {
+    background: #e0e8f5;
+  }
+  .btn-primary {
+    background: #21AAFF;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    background: #0e8fe0;
+  }
+  .btn-danger {
+    background: #FEE2E2;
+    color: #DC2626;
+    padding: 10px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-danger:hover {
+    background: #fecaca;
+  }
+  @media (max-width: 768px) {
+    .profile-container {
+      flex-direction: column;
+    }
+    .profile-sidebar {
+      width: 100%;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="profile-container">
+    <div class="profile-sidebar">
+      <div class="profile-avatar">
+        {% if user.profile.avatar %}
+          <img src="{{ user.profile.avatar.url }}" alt="Аватар">
+        {% else %}
+          <div class="no-avatar">👤</div>
+        {% endif %}
+      </div>
+      <h3>{{ user.username }}</h3>
+      <p>{{ user.email }}</p>
+      <p style="font-size: 14px; color: #5c6570;">Зарегистрирован: {{ user.date_joined|date:"d.m.Y" }}</p>
+      
+      <a href="{% url 'profile_edit' %}" class="btn-secondary">Редактировать профиль</a>
+      <br>
+      <a href="{% url 'logout' %}" class="btn-danger">Выйти</a>
+    </div>
+    
+    <div class="profile-content">
+      <h2>Мои заказы</h2>
+      
+      {% if orders %}
+        {% for order in orders %}
+        <div class="order-card">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
+            <strong>Заказ №{{ order.id }}</strong>
+            <span>{{ order.created_at|date:"d.m.Y H:i" }}</span>
+            <span class="order-status {{ order.status }}">{{ order.get_status_display }}</span>
+          </div>
+          <p><strong>Сумма:</strong> {{ order.total_price }} ₽</p>
+          <p><strong>Адрес:</strong> {{ order.address }}</p>
+          <p><strong>Телефон:</strong> {{ order.phone }}</p>
+          <p><strong>Товары:</strong></p>
+          <ul style="margin-left: 20px;">
+            {% for item in order.items.all %}
+              <li>{{ item.product_name }} ({{ item.quantity }} шт.) — {{ item.price }} ₽</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endfor %}
+      {% else %}
+        <p style="text-align: center; padding: 40px; background: #F8FAFE; border-radius: 16px;">
+          У вас пока нет заказов<br>
+          <a href="{% url 'catalog' %}" class="btn-primary" style="display: inline-block; width: auto; margin-top: 20px;">Перейти в каталог</a>
+        </p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

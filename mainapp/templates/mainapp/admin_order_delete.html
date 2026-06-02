@@ -1,0 +1,22 @@
+{% extends 'mainapp/base.html' %}
+{% load static %}
+
+{% block title %}Удаление заказа #{{ order.id }}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 500px; margin: 100px auto;">
+  <div style="background: #F8FAFE; border-radius: 20px; padding: 30px; text-align: center;">
+    <h2 style="color: #DC2626;">Подтверждение удаления</h2>
+    <p style="margin: 20px 0;">Вы действительно хотите удалить заказ <strong>#{{ order.id }}</strong>?</p>
+    <p><strong>Клиент:</strong> {{ order.name }}</p>
+    <p><strong>Сумма:</strong> {{ order.total_price }} ₽</p>
+    <p><strong>Статус:</strong> {{ order.get_status_display }}</p>
+    
+    <form method="post" style="margin-top: 30px;">
+      {% csrf_token %}
+      <button type="submit" style="background: #DC2626; color: white; padding: 12px 24px; border: none; border-radius: 12px; cursor: pointer;">Да, удалить</button>
+      <a href="{% url 'admin_orders' %}" style="background: #F2F6FF; color: #293C5A; padding: 12px 24px; border-radius: 12px; text-decoration: none; margin-left: 10px;">Отмена</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

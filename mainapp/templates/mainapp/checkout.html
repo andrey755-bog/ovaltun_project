@@ -1,0 +1,90 @@
+{% extends 'mainapp/base.html' %}
+{% load static %}
+
+{% block title %}Оформление заказа — ОВалтун{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'mainapp/css/auth.css' %}">
+<style>
+  .error-message {
+    color: #dc2626;
+    font-size: 12px;
+    margin-top: 5px;
+    display: none;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-container" style="max-width: 600px;">
+  <h2>Оформление заказа</h2>
+  
+  <p style="margin-bottom: 20px;">Ваша корзина: <strong>{{ cart.total_items }} товаров</strong> на сумму <strong>{{ cart.total_price }} ₽</strong></p>
+  
+  <form method="post" id="orderForm">
+    {% csrf_token %}
+    
+    <div class="form-group">
+      <label>Ваше имя *</label>
+      <input type="text" name="name" class="form-control" value="{{ initial_data.name }}" required>
+    </div>
+    
+    <div class="form-group">
+      <label>Телефон *</label>
+      <input type="tel" name="phone" class="form-control" value="{{ initial_data.phone }}" required>
+    </div>
+    
+    <div class="form-group">
+      <label>Email *</label>
+      <input type="email" name="email" class="form-control" value="{{ initial_data.email }}" required>
+    </div>
+    
+    <div class="form-group">
+      <label>Адрес доставки *</label>
+      <textarea name="address" class="form-control" rows="3" required>{{ initial_data.address }}</textarea>
+    </div>
+    
+    <div class="form-group">
+      <label>Комментарий к заказу</label>
+      <textarea name="comment" id="comment" class="form-control" rows="2">{{ initial_data.comment|default:'' }}</textarea>
+      <div id="comment-error" class="error-message">
+        Комментарий содержит недопустимые слова. Пожалуйста, удалите их.
+      </div>
+    </div>
+    
+    <button type="submit" class="btn-primary" id="submit-btn">Подтвердить заказ</button>
+  </form>
+</div>
+
+<script>
+  const badWords = ['жопа', 'сука', 'бля', 'блять', 'хуй', 'хер', 'пизда', 'ебать', 'нахуй', 'похуй', 'залупа', 'мудак', 'говно', 'дерьмо', 'редиска', 'дурак', 'идиот', 'кретин', 'дебил', 'урод'];
+  
+  function checkComment() {
+    const comment = document.getElementById('comment').value.toLowerCase();
+    const errorDiv = document.getElementById('comment-error');
+    const submitBtn = document.getElementById('submit-btn');
+    
+    for (let word of badWords) {
+      if (comment.includes(word)) {
+        errorDiv.style.display = 'block';
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.5';
+        submitBtn.style.cursor = 'not-allowed';
+        return;
+      }
+    }
+    errorDiv.style.display = 'none';
+    submitBtn.disabled = false;
+    submitBtn.style.opacity = '1';
+    submitBtn.style.cursor = 'pointer';
+  }
+  
+  document.addEventListener('DOMContentLoaded', function() {
+    const commentField = document.getElementById('comment');
+    if (commentField) {
+      commentField.addEventListener('input', checkComment);
+      checkComment();
+    }
+  });
+</script>
+{% endblock %}

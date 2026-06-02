@@ -1,0 +1,584 @@
+{% extends 'mainapp/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'mainapp/css/styles.css' %}" />
+{% endblock %}
+
+{% block title %}ОВалтун — строительные материалы{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero__container">
+    <div class="hero__grid">
+      <div class="hero__content">
+        <h1 class="hero__title">Дом с комфортом: скидка в «ОВАЛТУН»</h1>
+        <p class="hero__lead">01.03.26-31.12.26</p>
+        <a class="btn btn--primary" href="{% url 'catalog' %}">Условия</a>
+      </div>
+      <div class="hero__media">
+        <img class="house-img" src="{% static 'mainapp/img/house.png' %}" alt="Дом" loading="eager" />
+        <img class="man-img" src="{% static 'mainapp/img/man.png' %}" alt="Специалист" loading="eager" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section simple-products">
+  <div class="container">
+    <div class="simple-products__grid">
+      <a href="{% url 'catalog' %}" class="simple-product-card">
+        <div class="simple-product-card__content">
+          <h3 class="simple-product-card__title">Керамогранит</h3>
+        </div>
+        <div class="simple-product-card__image">
+          <img src="{% static 'mainapp/img/keramogranit.png' %}" alt="Керамогранит" loading="eager" />
+        </div>
+      </a>
+      
+      <a href="{% url 'catalog' %}" class="simple-product-card">
+        <div class="simple-product-card__content">
+          <h3 class="simple-product-card__title">Плитка</h3>
+        </div>
+        <div class="simple-product-card__image">
+          <img src="{% static 'mainapp/img/plitka.png' %}" alt="Плитка" loading="eager" />
+        </div>
+      </a>
+      
+      <a href="{% url 'catalog' %}" class="simple-product-card">
+        <div class="simple-product-card__content">
+          <h3 class="simple-product-card__title">Линолеум</h3>
+        </div>
+        <div class="simple-product-card__image">
+          <img src="{% static 'mainapp/img/lenoliym.png' %}" alt="Линолеум" loading="eager" />
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section simple-products second-row">
+  <div class="container">
+    <div class="simple-products__grid six-cards">
+      <a href="{% url 'catalog' %}" class="simple-product-card">
+        <div class="simple-product-card__content"><h3 class="simple-product-card__title">Крепеж</h3></div>
+        <div class="simple-product-card__image"><img src="{% static 'mainapp/img/primer.png' %}" alt="Крепеж" /></div>
+      </a>
+      <a href="{% url 'catalog' %}" class="simple-product-card">
+        <div class="simple-product-card__content"><h3 class="simple-product-card__title">Сантехника</h3></div>
+        <div class="simple-product-card__image"><img src="{% static 'mainapp/img/primer.png' %}" alt="Сантехника" /></div>
+      </a>
+      <a href="{% url 'catalog' %}" class="simple-product-card">
+        <div class="simple-product-card__content"><h3 class="simple-product-card__title">Сухие смеси</h3></div>
+        <div class="simple-product-card__image"><img src="{% static 'mainapp/img/primer.png' %}" alt="Сухие смеси" /></div>
+      </a>
+      <a href="{% url 'catalog' %}" class="simple-product-card">
+        <div class="simple-product-card__content"><h3 class="simple-product-card__title">Краска</h3></div>
+        <div class="simple-product-card__image"><img src="{% static 'mainapp/img/primer.png' %}" alt="Краска" /></div>
+      </a>
+      <a href="{% url 'catalog' %}" class="simple-product-card">
+        <div class="simple-product-card__content"><h3 class="simple-product-card__title">Панели</h3></div>
+        <div class="simple-product-card__image"><img src="{% static 'mainapp/img/primer.png' %}" alt="Панели" /></div>
+      </a>
+      <a href="{% url 'catalog' %}" class="simple-product-card">
+        <div class="simple-product-card__content"><h3 class="simple-product-card__title">Бетон</h3></div>
+        <div class="simple-product-card__image"><img src="{% static 'mainapp/img/primer.png' %}" alt="Бетон" /></div>
+      </a>
+    </div>
+    <div style="display: flex; justify-content: flex-end; margin-top: 30px;">
+      <a href="{% url 'catalog' %}" class="catalog-link-btn">В каталог</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== СКИДКИ И АКЦИИ ===== -->
+<section class="section" aria-labelledby="sale-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="sale-title" class="section__title">Скидки и акции</h2>
+      <a class="section__more" href="{% url 'catalog' %}">Показать все ></a>
+    </div>
+    <div class="cards cards--5">
+      <article class="product-card--new">
+        <img class="product-card--new__img" src="{% static 'mainapp/img/grunt.png' %}" alt="Клей для кафеля" loading="lazy" />
+        <h3 class="product-card--new__name">Клей для кафеля ЮНИС FIX (25 кг) (пал 48 шт)</h3>
+        <div class="product-card--new__prices">
+          <div class="price-block">
+            <span class="price-label">Розничная цена</span>
+            <span class="price-value retail">423 ₽/шт.</span>
+          </div>
+          <div class="price-block">
+            <span class="price-label">Оптовая цена</span>
+            <span class="price-value wholesale">323 ₽/шт.</span>
+          </div>
+        </div>
+        <p class="product-card--new__article">Артикул: GRS05-02</p>
+        <button class="btn--cart" type="button">В корзину</button>
+      </article>
+
+      <article class="product-card--new">
+        <img class="product-card--new__img" src="{% static 'mainapp/img/grunt.png' %}" alt="Клей для кафеля" loading="lazy" />
+        <h3 class="product-card--new__name">Клей для кафеля ЮНИС FIX (25 кг) (пал 48 шт)</h3>
+        <div class="product-card--new__prices">
+          <div class="price-row">
+            <span class="price-label">Розничная цена</span>
+            <span class="price-value retail">423 ₽/шт.</span>
+          </div>
+          <div class="price-row">
+            <span class="price-label">Оптовая цена</span>
+            <span class="price-value wholesale">323 ₽/шт.</span>
+          </div>
+        </div>
+        <p class="product-card--new__article">Артикул: GRS05-02</p>
+        <button class="btn--cart" type="button">В корзину</button>
+      </article>
+
+      <article class="product-card--new">
+        <img class="product-card--new__img" src="{% static 'mainapp/img/grunt.png' %}" alt="Клей для кафеля" loading="lazy" />
+        <h3 class="product-card--new__name">Клей для кафеля ЮНИС FIX (25 кг) (пал 48 шт)</h3>
+        <div class="product-card--new__prices">
+          <div class="price-row">
+            <span class="price-label">Розничная цена</span>
+            <span class="price-value retail">423 ₽/шт.</span>
+          </div>
+          <div class="price-row">
+            <span class="price-label">Оптовая цена</span>
+            <span class="price-value wholesale">323 ₽/шт.</span>
+          </div>
+        </div>
+        <p class="product-card--new__article">Артикул: GRS05-02</p>
+        <button class="btn--cart" type="button">В корзину</button>
+      </article>
+
+      <article class="product-card--new">
+        <img class="product-card--new__img" src="{% static 'mainapp/img/grunt.png' %}" alt="Клей для кафеля" loading="lazy" />
+        <h3 class="product-card--new__name">Клей для кафеля ЮНИС FIX (25 кг) (пал 48 шт)</h3>
+        <div class="product-card--new__prices">
+          <div class="price-row">
+            <span class="price-label">Розничная цена</span>
+            <span class="price-value retail">423 ₽/шт.</span>
+          </div>
+          <div class="price-row">
+            <span class="price-label">Оптовая цена</span>
+            <span class="price-value wholesale">323 ₽/шт.</span>
+          </div>
+        </div>
+        <p class="product-card--new__article">Артикул: GRS05-02</p>
+        <button class="btn--cart" type="button">В корзину</button>
+      </article>
+
+      <article class="product-card--new">
+        <img class="product-card--new__img" src="{% static 'mainapp/img/grunt.png' %}" alt="Клей для кафеля" loading="lazy" />
+        <h3 class="product-card--new__name">Клей для кафеля ЮНИС FIX (25 кг) (пал 48 шт)</h3>
+        <div class="product-card--new__prices">
+          <div class="price-row">
+            <span class="price-label">Розничная цена</span>
+            <span class="price-value retail">423 ₽/шт.</span>
+          </div>
+          <div class="price-row">
+            <span class="price-label">Оптовая цена</span>
+            <span class="price-value wholesale">323 ₽/шт.</span>
+          </div>
+        </div>
+        <p class="product-card--new__article">Артикул: GRS05-02</p>
+        <button class="btn--cart" type="button">В корзину</button>
+      </article>
+
+      <article class="product-card--new">
+        <img class="product-card--new__img" src="{% static 'mainapp/img/grunt.png' %}" alt="Клей для кафеля" loading="lazy" />
+        <h3 class="product-card--new__name">Клей для кафеля ЮНИС FIX (25 кг) (пал 48 шт)</h3>
+        <div class="product-card--new__prices">
+          <div class="price-row">
+            <span class="price-label">Розничная цена</span>
+            <span class="price-value retail">423 ₽/шт.</span>
+          </div>
+          <div class="price-row">
+            <span class="price-label">Оптовая цена</span>
+            <span class="price-value wholesale">323 ₽/шт.</span>
+          </div>
+        </div>
+        <p class="product-card--new__article">Артикул: GRS05-02</p>
+        <button class="btn--cart" type="button">В корзину</button>
+      </article>
+
+      <article class="product-card--new">
+        <img class="product-card--new__img" src="{% static 'mainapp/img/grunt.png' %}" alt="Клей для кафеля" loading="lazy" />
+        <h3 class="product-card--new__name">Клей для кафеля ЮНИС FIX (25 кг) (пал 48 шт)</h3>
+        <div class="product-card--new__prices">
+          <div class="price-row">
+            <span class="price-label">Розничная цена</span>
+            <span class="price-value retail">423 ₽/шт.</span>
+          </div>
+          <div class="price-row">
+            <span class="price-label">Оптовая цена</span>
+            <span class="price-value wholesale">323 ₽/шт.</span>
+          </div>
+        </div>
+        <p class="product-card--new__article">Артикул: GRS05-02</p>
+        <button class="btn--cart" type="button">В корзину</button>
+      </article>
+
+      <article class="product-card--new">
+        <img class="product-card--new__img" src="{% static 'mainapp/img/grunt.png' %}" alt="Клей для кафеля" loading="lazy" />
+        <h3 class="product-card--new__name">Клей для кафеля ЮНИС FIX (25 кг) (пал 48 шт)</h3>
+        <div class="product-card--new__prices">
+          <div class="price-row">
+            <span class="price-label">Розничная цена</span>
+            <span class="price-value retail">423 ₽/шт.</span>
+          </div>
+          <div class="price-row">
+            <span class="price-label">Оптовая цена</span>
+            <span class="price-value wholesale">323 ₽/шт.</span>
+          </div>
+        </div>
+        <p class="product-card--new__article">Артикул: GRS05-02</p>
+        <button class="btn--cart" type="button">В корзину</button>
+      </article>
+
+      <article class="product-card--new">
+        <img class="product-card--new__img" src="{% static 'mainapp/img/grunt.png' %}" alt="Клей для кафеля" loading="lazy" />
+        <h3 class="product-card--new__name">Клей для кафеля ЮНИС FIX (25 кг) (пал 48 шт)</h3>
+        <div class="product-card--new__prices">
+          <div class="price-row">
+            <span class="price-label">Розничная цена</span>
+            <span class="price-value retail">423 ₽/шт.</span>
+          </div>
+          <div class="price-row">
+            <span class="price-label">Оптовая цена</span>
+            <span class="price-value wholesale">323 ₽/шт.</span>
+          </div>
+        </div>
+        <p class="product-card--new__article">Артикул: GRS05-02</p>
+        <button class="btn--cart" type="button">В корзину</button>
+      </article>
+
+      <article class="product-card--new">
+        <img class="product-card--new__img" src="{% static 'mainapp/img/grunt.png' %}" alt="Клей для кафеля" loading="lazy" />
+        <h3 class="product-card--new__name">Клей для кафеля ЮНИС FIX (25 кг) (пал 48 шт)</h3>
+        <div class="product-card--new__prices">
+          <div class="price-row">
+            <span class="price-label">Розничная цена</span>
+            <span class="price-value retail">423 ₽/шт.</span>
+          </div>
+          <div class="price-row">
+            <span class="price-label">Оптовая цена</span>
+            <span class="price-value wholesale">323 ₽/шт.</span>
+          </div>
+        </div>
+        <p class="product-card--new__article">Артикул: GRS05-02</p>
+        <button class="btn--cart" type="button">В корзину</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ПОПУЛЯРНОЕ ===== -->
+<section class="section" aria-labelledby="popular-title">
+  <div class="container">
+    <div class="section__head">
+      <h2 id="popular-title" class="section__title">Популярное</h2>
+      <a class="section__more" href="{% url 'catalog' %}">Показать все ></a>
+    </div>
+    <div class="cards cards--5">
+      <article class="product-card--new">
+        <img class="product-card--new__img" src="{% static 'mainapp/img/Plita.png' %}" alt="Керамогранит" loading="lazy" />
+        <h3 class="product-card--new__name">Керамогранит GRS05-02 600*600*10 мрамор черно-серый (4шт/1,44м2/46,08м2)</h3>
+        <div class="product-card--new__prices">
+          <div class="price-block">
+            <span class="price-label">Розничная цена</span>
+            <span class="price-value retail">563.4 ₽/шт.</span>
+          </div>
+          <div class="price-block">
+            <span class="price-label">Оптовая цена</span>
+            <span class="price-value wholesale">463.4 ₽/шт.</span>
+          </div>
+        </div>
+        <p class="product-card--new__article">Артикул: GRS05-02</p>
+        <button class="btn--cart" type="button">В корзину</button>
+      </article>
+
+      <article class="product-card--new">
+        <img class="product-card--new__img" src="{% static 'mainapp/img/Plita.png' %}" alt="Керамогранит" loading="lazy" />
+        <h3 class="product-card--new__name">Керамогранит GRS05-02 600*600*10 мрамор черно-серый (4шт/1,44м2/46,08м2)</h3>
+        <div class="product-card--new__prices">
+          <div class="price-block">
+            <span class="price-label">Розничная цена</span>
+            <span class="price-value retail">563.4 ₽/шт.</span>
+          </div>
+          <div class="price-block">
+            <span class="price-label">Оптовая цена</span>
+            <span class="price-value wholesale">463.4 ₽/шт.</span>
+          </div>
+        </div>
+        <p class="product-card--new__article">Артикул: GRS05-02</p>
+        <button class="btn--cart" type="button">В корзину</button>
+      </article>
+
+      <article class="product-card--new">
+        <img class="product-card--new__img" src="{% static 'mainapp/img/Plita.png' %}" alt="Керамогранит" loading="lazy" />
+        <h3 class="product-card--new__name">Керамогранит GRS05-02 600*600*10 мрамор черно-серый (4шт/1,44м2/46,08м2)</h3>
+        <div class="product-card--new__prices">
+          <div class="price-block">
+            <span class="price-label">Розничная цена</span>
+            <span class="price-value retail">563.4 ₽/шт.</span>
+          </div>
+          <div class="price-block">
+            <span class="price-label">Оптовая цена</span>
+            <span class="price-value wholesale">463.4 ₽/шт.</span>
+          </div>
+        </div>
+        <p class="product-card--new__article">Артикул: GRS05-02</p>
+        <button class="btn--cart" type="button">В корзину</button>
+      </article>
+
+      <article class="product-card--new">
+        <img class="product-card--new__img" src="{% static 'mainapp/img/Plita.png' %}" alt="Керамогранит" loading="lazy" />
+        <h3 class="product-card--new__name">Керамогранит GRS05-02 600*600*10 мрамор черно-серый (4шт/1,44м2/46,08м2)</h3>
+        <div class="product-card--new__prices">
+          <div class="price-block">
+            <span class="price-label">Розничная цена</span>
+            <span class="price-value retail">563.4 ₽/шт.</span>
+          </div>
+          <div class="price-block">
+            <span class="price-label">Оптовая цена</span>
+            <span class="price-value wholesale">463.4 ₽/шт.</span>
+          </div>
+        </div>
+        <p class="product-card--new__article">Артикул: GRS05-02</p>
+        <button class="btn--cart" type="button">В корзину</button>
+      </article>
+
+      <article class="product-card--new">
+        <img class="product-card--new__img" src="{% static 'mainapp/img/Plita.png' %}" alt="Керамогранит" loading="lazy" />
+        <h3 class="product-card--new__name">Керамогранит GRS05-02 600*600*10 мрамор черно-серый (4шт/1,44м2/46,08м2)</h3>
+        <div class="product-card--new__prices">
+          <div class="price-block">
+            <span class="price-label">Розничная цена</span>
+            <span class="price-value retail">563.4 ₽/шт.</span>
+          </div>
+          <div class="price-block">
+            <span class="price-label">Оптовая цена</span>
+            <span class="price-value wholesale">463.4 ₽/шт.</span>
+          </div>
+        </div>
+        <p class="product-card--new__article">Артикул: GRS05-02</p>
+        <button class="btn--cart" type="button">В корзину</button>
+      </article>
+
+      <article class="product-card--new">
+        <img class="product-card--new__img" src="{% static 'mainapp/img/Plita.png' %}" alt="Керамогранит" loading="lazy" />
+        <h3 class="product-card--new__name">Керамогранит GRS05-02 600*600*10 мрамор черно-серый (4шт/1,44м2/46,08м2)</h3>
+        <div class="product-card--new__prices">
+          <div class="price-block">
+            <span class="price-label">Розничная цена</span>
+            <span class="price-value retail">563.4 ₽/шт.</span>
+          </div>
+          <div class="price-block">
+            <span class="price-label">Оптовая цена</span>
+            <span class="price-value wholesale">463.4 ₽/шт.</span>
+          </div>
+        </div>
+        <p class="product-card--new__article">Артикул: GRS05-02</p>
+        <button class="btn--cart" type="button">В корзину</button>
+      </article>
+
+      <article class="product-card--new">
+        <img class="product-card--new__img" src="{% static 'mainapp/img/Plita.png' %}" alt="Керамогранит" loading="lazy" />
+        <h3 class="product-card--new__name">Керамогранит GRS05-02 600*600*10 мрамор черно-серый (4шт/1,44м2/46,08м2)</h3>
+        <div class="product-card--new__prices">
+          <div class="price-block">
+            <span class="price-label">Розничная цена</span>
+            <span class="price-value retail">563.4 ₽/шт.</span>
+          </div>
+          <div class="price-block">
+            <span class="price-label">Оптовая цена</span>
+            <span class="price-value wholesale">463.4 ₽/шт.</span>
+          </div>
+        </div>
+        <p class="product-card--new__article">Артикул: GRS05-02</p>
+        <button class="btn--cart" type="button">В корзину</button>
+      </article>
+
+      <article class="product-card--new">
+        <img class="product-card--new__img" src="{% static 'mainapp/img/Plita.png' %}" alt="Керамогранит" loading="lazy" />
+        <h3 class="product-card--new__name">Керамогранит GRS05-02 600*600*10 мрамор черно-серый (4шт/1,44м2/46,08м2)</h3>
+        <div class="product-card--new__prices">
+          <div class="price-block">
+            <span class="price-label">Розничная цена</span>
+            <span class="price-value retail">563.4 ₽/шт.</span>
+          </div>
+          <div class="price-block">
+            <span class="price-label">Оптовая цена</span>
+            <span class="price-value wholesale">463.4 ₽/шт.</span>
+          </div>
+        </div>
+        <p class="product-card--new__article">Артикул: GRS05-02</p>
+        <button class="btn--cart" type="button">В корзину</button>
+      </article>
+
+      <article class="product-card--new">
+        <img class="product-card--new__img" src="{% static 'mainapp/img/Plita.png' %}" alt="Керамогранит" loading="lazy" />
+        <h3 class="product-card--new__name">Керамогранит GRS05-02 600*600*10 мрамор черно-серый (4шт/1,44м2/46,08м2)</h3>
+        <div class="product-card--new__prices">
+          <div class="price-block">
+            <span class="price-label">Розничная цена</span>
+            <span class="price-value retail">563.4 ₽/шт.</span>
+          </div>
+          <div class="price-block">
+            <span class="price-label">Оптовая цена</span>
+            <span class="price-value wholesale">463.4 ₽/шт.</span>
+          </div>
+        </div>
+        <p class="product-card--new__article">Артикул: GRS05-02</p>
+        <button class="btn--cart" type="button">В корзину</button>
+      </article>
+
+      <article class="product-card--new">
+        <img class="product-card--new__img" src="{% static 'mainapp/img/Plita.png' %}" alt="Керамогранит" loading="lazy" />
+        <h3 class="product-card--new__name">Керамогранит GRS05-02 600*600*10 мрамор черно-серый (4шт/1,44м2/46,08м2)</h3>
+        <div class="product-card--new__prices">
+          <div class="price-block">
+            <span class="price-label">Розничная цена</span>
+            <span class="price-value retail">563.4 ₽/шт.</span>
+          </div>
+          <div class="price-block">
+            <span class="price-label">Оптовая цена</span>
+            <span class="price-value wholesale">463.4 ₽/шт.</span>
+          </div>
+        </div>
+        <p class="product-card--new__article">Артикул: GRS05-02</p>
+        <button class="btn--cart" type="button">В корзину</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section advantages">
+  <div class="container">
+    <h2 class="advantages__title">Почему стоит выбрать нашу компанию</h2>
+    <p class="advantages__subtitle">В наличии более 30 000 наименований строительных материалов</p>
+    <div class="advantages__grid">
+      <div class="advantage-card">
+        <div class="advantage-card__image"><img src="{% static 'mainapp/img/assortiment.webp' %}" alt="Ассортимент" /></div>
+        <h3 class="advantage-card__title">Ассортимент в наличии</h3>
+        <p class="advantage-card__text">В наличии более 300 наименований строительных материалов</p>
+      </div>
+      <div class="advantage-card">
+        <div class="advantage-card__image"><img src="{% static 'mainapp/img/kachestvo.webp' %}" alt="Качество" /></div>
+        <h3 class="advantage-card__title">Качество</h3>
+        <p class="advantage-card__text">Наши товары соответствуют всем стандартам</p>
+      </div>
+      <div class="advantage-card">
+        <div class="advantage-card__image"><img src="{% static 'mainapp/img/garantiya.webp' %}" alt="Гарантия" /></div>
+        <h3 class="advantage-card__title">Гарантия</h3>
+        <p class="advantage-card__text">Наши товары соответствуют всем стандартам</p>
+      </div>
+      <div class="advantage-card">
+        <div class="advantage-card__image"><img src="{% static 'mainapp/img/dostavka.webp' %}" alt="Доставка" /></div>
+        <h3 class="advantage-card__title">Доставка</h3>
+        <p class="advantage-card__text">Доставляем стройматериалы в удобные для вас часы</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section services">
+  <div class="container">
+    <h2 class="services__title">Услуги предоставляемые нашей компанией</h2>
+    <div class="services__grid">
+      <div class="service-card">
+        <div class="service-card__content"><h3 class="service-card__title">Доставка в удобные часы</h3></div>
+        <div class="service-card__image"><img src="{% static 'mainapp/img/fura.png' %}" alt="Доставка" /></div>
+      </div>
+      <div class="service-card">
+        <div class="service-card__content"><h3 class="service-card__title">Возврат и обмен товаров</h3></div>
+        <div class="service-card__image"><img src="{% static 'mainapp/img/korobka.png' %}" alt="Возврат" /></div>
+      </div>
+      <div class="service-card">
+        <div class="service-card__content"><h3 class="service-card__title">Бесплатный дизайн-проект при покупке</h3></div>
+        <div class="service-card__image"><img src="{% static 'mainapp/img/kartina.png' %}" alt="Дизайн-проект" /></div>
+      </div>
+      <div class="service-card service-card--image-only">
+        <div class="service-card__image"><img src="{% static 'mainapp/img/vid.png' %}" alt="Вид" /></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section gallery-section">
+  <div class="container">
+    <div class="gallery__header">
+      <div class="gallery__title-wrap">
+        <h2 class="gallery__title">Галерея готовых решений</h2>
+        <p class="gallery__subtitle">Идеи для вашего интерьера от наших дизайнеров</p>
+      </div>
+      <a class="gallery__btn" href="{% url 'catalog' %}">Посмотреть проекты</a>
+    </div>
+    <div class="gallery__grid">
+      <div class="gallery__item gallery__item--tall-left"><img src="{% static 'mainapp/img/Rectangle 48 (1).png' %}" alt="Интерьер" /></div>
+      <div class="gallery__item gallery__item--double">
+        <div class="gallery__sub-item"><img src="{% static 'mainapp/img/Rectangle 49 (1).png' %}" alt="Интерьер" /></div>
+        <div class="gallery__sub-item"><img src="{% static 'mainapp/img/Rectangle 50.png' %}" alt="Интерьер" /></div>
+      </div>
+      <div class="gallery__item"><img src="{% static 'mainapp/img/Rectangle 51.png' %}" alt="Интерьер" /></div>
+      <div class="gallery__item gallery__item--double">
+        <div class="gallery__sub-item"><img src="{% static 'mainapp/img/Rectangle 52.png' %}" alt="Интерьер" /></div>
+        <div class="gallery__sub-item"><img src="{% static 'mainapp/img/Rectangle 53.png' %}" alt="Интерьер" /></div>
+      </div>
+      <div class="gallery__item gallery__item--tall-right"><img src="{% static 'mainapp/img/Rectangle 54.png' %}" alt="Интерьер" /></div>
+    </div>
+  </div>
+</section>
+
+<section class="section reviews-section">
+  <div class="container reviews-container">
+    <div class="reviews__header">
+      <div class="reviews__title-wrap">
+        <h2 class="reviews__title">Отзывы наших клиентов</h2>
+        <p class="reviews__subtitle">В наличии более 30 000 наименований строительных материалов</p>
+      </div>
+      <a class="reviews__btn" href="{% url 'catalog' %}">Смотреть все отзывы</a>
+    </div>
+    <div class="reviews__grid">
+      <div class="review-card"><img src="{% static 'mainapp/img/Rectangle 55.png' %}" alt="Отзыв" /></div>
+      <div class="review-card"><img src="{% static 'mainapp/img/Rectangle 55.png' %}" alt="Отзыв" /></div>
+      <div class="review-card"><img src="{% static 'mainapp/img/Rectangle 55.png' %}" alt="Отзыв" /></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tour-section">
+  <div class="container tour-container">
+    <div class="tour__content">
+      <h2 class="tour__title">Посмотрите наш магазин в интерактивном 3D-туре</h2>
+      <p class="tour__subtitle">Идеи для вашего интерьера от наших дизайнеров</p>
+      <a class="tour__btn" href="{% url 'catalog' %}">Смотреть тур</a>
+    </div>
+    <div class="tour__image"><img src="{% static 'mainapp/img/Rectangle 58.png' %}" alt="3D тур" /></div>
+  </div>
+</section>
+
+<!-- Выезжающий каталог -->
+<div class="catalog-overlay" id="catalogOverlay"></div>
+<div class="catalog-sidebar" id="catalogSidebar">
+  <div class="catalog-sidebar__header">
+    <h3 class="catalog-sidebar__title">Каталог товаров</h3>
+    <button class="catalog-close-btn" id="closeCatalogBtn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+  <div class="catalog-sidebar__body">
+    <div class="catalog-categories">
+      <ul class="categories-list" id="categoriesList"></ul>
+    </div>
+    <div class="catalog-products">
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </div>
+</div>
+
+<script src="{% static 'mainapp/js/script.js' %}"></script>
+{% endblock %}

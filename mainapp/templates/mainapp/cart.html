@@ -1,0 +1,44 @@
+{% extends 'mainapp/base.html' %}
+{% load static %}
+
+{% block title %}Корзина — ОВалтун{% endblock %}
+
+{% block content %}
+<div class="container" style="margin: 50px auto;">
+  <h2>Корзина</h2>
+  
+  {% if cart and cart.items.all %}
+    <table class="cart-table">
+      <thead>
+        <tr><th>Товар</th><th>Цена</th><th>Количество</th><th>Сумма</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for item in cart.items.all %}
+        <tr>
+          <td>{{ item.product.name }}</td>
+          <td>{{ item.price }} ₽</td>
+          <td>
+            <form method="post" action="{% url 'update_cart' item.id %}" style="display: flex; gap: 5px;">
+              {% csrf_token %}
+              <input type="number" name="quantity" value="{{ item.quantity }}" min="1" style="width: 70px; padding: 5px;">
+              <button type="submit" style="background: #F2F6FF; border: none; padding: 5px 10px; border-radius: 5px;">🔄</button>
+            </form>
+          </td>
+          <td>{{ item.total_price }} ₽</td>
+          <td><a href="{% url 'remove_from_cart' item.id %}" class="btn-remove"></a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="cart-total">
+      <p><strong>Итого: {{ cart.total_price }} ₽</strong></p>
+      <a href="{% url 'checkout' %}" class="btn-primary" style="display: inline-block; width: auto; padding: 12px 30px;">Оформить заказ →</a>
+    </div>
+  {% else %}
+    <p style="text-align: center; padding: 60px; background: #F8FAFE; border-radius: 16px;">
+      Корзина пуста<br>
+      <a href="{% url 'catalog' %}" class="btn-primary" style="display: inline-block; width: auto; margin-top: 20px;">Перейти в каталог</a>
+    </p>
+  {% endif %}
+</div>
+{% endblock %}

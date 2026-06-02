@@ -1,0 +1,215 @@
+{% extends 'mainapp/base.html' %}
+{% load static %}
+
+{% block title %}Пользователь {{ user.username }} — Админ-панель{% endblock %}
+
+{% block extra_css %}
+<style>
+  .user-container {
+    margin: 50px 0;
+  }
+  .user-header {
+    display: flex;
+    gap: 30px;
+    background: #F8FAFE;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+  .user-avatar-large {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #21AAFF;
+  }
+  .user-avatar-placeholder-large {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    border: 3px solid #21AAFF;
+  }
+  .user-info {
+    flex: 1;
+  }
+  .user-info h2 {
+    margin-bottom: 15px;
+  }
+  .info-row {
+    margin-bottom: 10px;
+  }
+  .info-label {
+    font-weight: 600;
+    width: 120px;
+    display: inline-block;
+    color: #5c6570;
+  }
+  .info-value {
+    color: #1a1f2c;
+  }
+  .badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+  .badge-staff {
+    background: #DBEAFE;
+    color: #2563EB;
+  }
+  .badge-user {
+    background: #F2F6FF;
+    color: #5c6570;
+  }
+  .orders-section {
+    background: #F8FAFE;
+    border-radius: 20px;
+    padding: 30px;
+  }
+  .orders-section h3 {
+    margin-bottom: 20px;
+  }
+  .order-card {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+  }
+  .order-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .order-status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+  .order-status.new { background: #FEF3C7; color: #D97706; }
+  .order-status.processing { background: #DBEAFE; color: #2563EB; }
+  .order-status.paid { background: #D1FAE5; color: #059669; }
+  .order-status.delivered { background: #E0E7FF; color: #4F46E5; }
+  .order-status.completed { background: #D1FAE5; color: #059669; }
+  .order-status.cancelled { background: #FEE2E2; color: #DC2626; }
+  .btn-back {
+    background: #F2F6FF;
+    color: #293C5A;
+    padding: 10px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    display: inline-block;
+  }
+  @media (max-width: 768px) {
+    .user-header {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .info-label {
+      width: auto;
+      display: block;
+      margin-bottom: 5px;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="user-container">
+    <div class="user-header">
+      <!-- Аватар -->
+      <div>
+        {% if user.profile.avatar %}
+          <img src="{{ user.profile.avatar.url }}" class="user-avatar-large" alt="Аватар">
+        {% else %}
+          <div class="user-avatar-placeholder-large">👤</div>
+        {% endif %}
+      </div>
+      
+      <!-- Информация о пользователе -->
+      <div class="user-info">
+        <h2>{{ user.username }}</h2>
+        
+        <div class="info-row">
+          <span class="info-label">Email:</span>
+          <span class="info-value">{{ user.email }}</span>
+        </div>
+        
+        <div class="info-row">
+          <span class="info-label">Телефон:</span>
+          <span class="info-value">{{ user.profile.phone|default:"Не указан" }}</span>
+        </div>
+        
+        <div class="info-row">
+          <span class="info-label">Адрес доставки:</span>
+          <span class="info-value">{{ user.profile.address|default:"Не указан" }}</span>
+        </div>
+        
+        <div class="info-row">
+          <span class="info-label">Статус:</span>
+          <span class="info-value">
+            {% if user.is_staff %}
+              <span class="badge badge-staff">Администратор</span>
+            {% else %}
+              <span class="badge badge-user">Пользователь</span>
+            {% endif %}
+          </span>
+        </div>
+        
+        <div class="info-row">
+          <span class="info-label">Зарегистрирован:</span>
+          <span class="info-value">{{ user.date_joined|date:"d.m.Y H:i" }}</span>
+        </div>
+        
+        <div class="info-row">
+          <span class="info-label">Всего заказов:</span>
+          <span class="info-value">{{ orders|length }}</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Заказы пользователя -->
+    <div class="orders-section">
+      <h3>Заказы пользователя</h3>
+      
+      {% if orders %}
+        {% for order in orders %}
+        <div class="order-card">
+          <div class="order-header">
+            <strong>Заказ №{{ order.id }}</strong>
+            <span>{{ order.created_at|date:"d.m.Y H:i" }}</span>
+            <span class="order-status {{ order.status }}">{{ order.get_status_display }}</span>
+          </div>
+          <p><strong>Сумма:</strong> {{ order.total_price }} ₽</p>
+          <p><strong>Адрес:</strong> {{ order.address }}</p>
+          <p><strong>Телефон:</strong> {{ order.phone }}</p>
+          <p><strong>Товары:</strong></p>
+          <ul style="margin-left: 20px;">
+            {% for item in order.items.all %}
+              <li>{{ item.product_name }} — {{ item.quantity }} шт. × {{ item.price }} ₽ = {{ item.total_price }} ₽</li>
+            {% endfor %}
+          </ul>
+          <a href="{% url 'admin_order_edit' order.id %}" class="btn-view" style="margin-top: 10px; display: inline-block;">Редактировать заказ</a>
+        </div>
+        {% endfor %}
+      {% else %}
+        <p style="text-align: center; padding: 40px;">У пользователя пока нет заказов</p>
+      {% endif %}
+    </div>
+    
+    <div style="margin-top: 30px;">
+      <a href="{% url 'admin_users' %}" class="btn-back">← Назад к списку пользователей</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+env/
+venv/
+.env
+
+# База данных
+*.sqlite3
+db.sqlite3
+
+# Медиа и статика
+media/
+staticfiles/
+
+# Django
+*.log
+*.pot
+*.pyc
+local_settings.py
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Системные файлы
+.DS_Store
+Thumbs.db

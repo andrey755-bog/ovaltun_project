@@ -1,0 +1,90 @@
+{% extends 'mainapp/base.html' %}
+{% load static %}
+
+{% block title %}Доставка и возврат — ОВалтун{% endblock %}
+
+{% block extra_css %}
+<style>
+  .delivery-container {
+    margin: 50px 0;
+  }
+  .delivery-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .delivery-header h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+  .delivery-section {
+    background: #F8FAFE;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+  }
+  .delivery-section h2 {
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e2e8f0;
+  }
+  .delivery-section h3 {
+    margin: 20px 0 10px;
+    color: #21AAFF;
+  }
+  .delivery-section p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+    color: #4a5568;
+  }
+  .delivery-section ul {
+    margin-left: 20px;
+    margin-bottom: 15px;
+  }
+  .delivery-section li {
+    margin-bottom: 8px;
+    color: #4a5568;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="delivery-container">
+    <div class="delivery-header">
+      <h1>Доставка и возврат</h1>
+      <p>Условия доставки и возврата товаров</p>
+    </div>
+    
+    <div class="delivery-section">
+      <h2>Доставка</h2>
+      <h3>Способы доставки:</h3>
+      <ul>
+        <li><strong>Курьерская доставка по Москве</strong> — 500 ₽, срок 1-2 дня</li>
+        <li><strong>Доставка по Московской области</strong> — от 500 до 1500 ₽, срок 2-3 дня</li>
+        <li><strong>Самовывоз</strong> — бесплатно, г. Абакан, ул. Советская, 186</li>
+        <li><strong>Доставка в регионы</strong> — рассчитывается индивидуально</li>
+      </ul>
+      
+      <h3>Бесплатная доставка:</h3>
+      <p>При заказе на сумму <strong>от 50 000 рублей</strong> — доставка по Москве и области бесплатно!</p>
+      
+      <h3>Время работы службы доставки:</h3>
+      <p>Пн-сб: 9:00 — 19:00, Вс: 9:00 — 18:00</p>
+    </div>
+    
+    <div class="delivery-section">
+      <h2>Возврат товара</h2>
+      <h3>Условия возврата:</h3>
+      <ul>
+        <li>Возврат товара надлежащего качества возможен в течение 14 дней</li>
+        <li>Товар должен быть не использован, сохранены фабричная упаковка и ярлыки</li>
+        <li>Возврат товара ненадлежащего качества возможен в любое время</li>
+        <li>Деньги возвращаются на карту или счёт в течение 5-10 рабочих дней</li>
+      </ul>
+      
+      <h3>Как оформить возврат:</h3>
+      <p>Свяжитесь с нашим менеджером по телефону <strong>+7 (3902) 202-204</strong> или напишите на почту <strong>diler@ovaltun.ru</strong></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

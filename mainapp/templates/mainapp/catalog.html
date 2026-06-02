@@ -1,0 +1,117 @@
+{% extends 'mainapp/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'mainapp/css/catalog.css' %}" />
+{% endblock %}
+
+{% block title %}Каталог — ОВалтун{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="breadcrumbs">
+    <ul class="breadcrumbs__list">
+      <li class="breadcrumbs__item"><a href="{% url 'index' %}" class="breadcrumbs__link">Главная</a></li>
+      <li class="breadcrumbs__item"><span class="breadcrumbs__current">Каталог</span></li>
+    </ul>
+  </div>
+
+  <div class="page-header">
+    <h1 class="page-title">Каталог строительных материалов</h1>
+    <p class="page-subtitle">Более 30 000 наименований в наличии</p>
+  </div>
+</div>
+
+<section class="catalog-table-section">
+  <div class="container">
+    <div class="catalog-grid-fix">
+      {% for product in products %}
+      <div class="catalog-item-fix">
+        {% if product.image %}
+          <img src="{{ product.image.url }}" class="catalog-img-fix" alt="{{ product.name }}" />
+        {% else %}
+          <img src="{% static 'mainapp/img/no-image.png' %}" class="catalog-img-fix" alt="Нет фото" />
+        {% endif %}
+        <a href="{% url 'product' product.slug %}" class="catalog-link-fix">{{ product.name|truncatechars:35 }}</a>
+        <div class="product-price-fix">{{ product.price_retail|floatformat:2 }} ₽/шт.</div>
+        <a href="{% url 'add_to_cart' product.id %}" class="btn-cart-fix">В корзину</a>
+      </div>
+      {% empty %}
+      <div class="empty-catalog">
+        <p>Товаров пока нет</p>
+        <p>Добавьте товары через <a href="/admin/">админ-панель</a></p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .catalog-grid-fix {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin: 30px 0;
+  }
+  .catalog-item-fix {
+    background: #F8FAFE;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.2s;
+  }
+  .catalog-item-fix:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  }
+  .catalog-img-fix {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    margin: 0 auto 15px;
+  }
+  .catalog-link-fix {
+    display: block;
+    font-weight: 600;
+    color: #1a1f2c;
+    text-decoration: none;
+    margin: 10px 0;
+  }
+  .catalog-link-fix:hover {
+    color: #21AAFF;
+  }
+  .product-price-fix {
+    font-weight: 700;
+    color: #21AAFF;
+    margin: 10px 0;
+  }
+  .btn-cart-fix {
+    display: inline-block;
+    background: #21AAFF;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .btn-cart-fix:hover {
+    background: #0e8fe0;
+  }
+  .empty-catalog {
+    grid-column: span 4;
+    text-align: center;
+    padding: 60px;
+    background: #F8FAFE;
+    border-radius: 20px;
+  }
+  @media (max-width: 992px) {
+    .catalog-grid-fix { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .catalog-grid-fix { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .catalog-grid-fix { grid-template-columns: 1fr; }
+  }
+</style>
+{% endblock %}

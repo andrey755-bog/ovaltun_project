@@ -1,0 +1,96 @@
+{% extends 'mainapp/base.html' %}
+{% load static %}
+
+{% block title %}Покупателям — ОВалтун{% endblock %}
+
+{% block extra_css %}
+<style>
+  .customers-container {
+    margin: 50px 0;
+  }
+  .customers-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .customers-header h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+  .customers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+  }
+  .info-card {
+    background: #F8FAFE;
+    border-radius: 20px;
+    padding: 30px 20px;
+    text-align: center;
+    transition: transform 0.2s;
+  }
+  .info-card:hover {
+    transform: translateY(-5px);
+  }
+  .info-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+  }
+  .info-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+  }
+  .info-text {
+    color: #5c6570;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  @media (max-width: 992px) {
+    .customers-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 768px) {
+    .customers-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="customers-container">
+    <div class="customers-header">
+      <h1>Покупателям</h1>
+      <p>Всё, что нужно знать о покупках в нашем магазине</p>
+    </div>
+    
+    <div class="customers-grid">
+      <div class="info-card">
+        <div class="info-icon"></div>
+        <h3 class="info-title">Способы оплаты</h3>
+        <p class="info-text">Наличными при получении, банковской картой онлайн, СБП, безналичный расчёт для юрлиц</p>
+      </div>
+      
+      <div class="info-card">
+        <div class="info-icon"></div>
+        <h3 class="info-title">Условия доставки</h3>
+        <p class="info-text">Доставка по Москве и области от 1 дня. Самовывоз из пункта выдачи</p>
+      </div>
+      
+      <div class="info-card">
+        <div class="info-icon"></div>
+        <h3 class="info-title">Возврат товара</h3>
+        <p class="info-text">Возврат в течение 14 дней. Обратитесь к менеджеру для оформления</p>
+      </div>
+      
+      <div class="info-card">
+        <div class="info-icon"></div>
+        <h3 class="info-title">Программа лояльности</h3>
+        <p class="info-text">Накопительные скидки до 10% для постоянных клиентов</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

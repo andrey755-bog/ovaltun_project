@@ -1,0 +1,139 @@
+{% extends 'mainapp/base.html' %}
+{% load static %}
+
+{% block title %}Акции и скидки — ОВалтун{% endblock %}
+
+{% block extra_css %}
+<style>
+  .promotions-container {
+    margin: 50px 0;
+  }
+  .promotions-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .promotions-header h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+  .promotions-header p {
+    color: #5c6570;
+  }
+  .promotions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  .promotion-card {
+    background: #F8FAFE;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+  .promotion-card:hover {
+    transform: translateY(-5px);
+  }
+  .promotion-image {
+    height: 200px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F2F6FF;
+  }
+  .promotion-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .promotion-content {
+    padding: 20px;
+  }
+  .promotion-date {
+    color: #F0340F;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .promotion-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .promotion-desc {
+    color: #5c6570;
+    font-size: 14px;
+    margin-bottom: 15px;
+    line-height: 1.5;
+  }
+  .promotion-btn {
+    display: inline-block;
+    background: #21AAFF;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .promotion-btn:hover {
+    background: #0e8fe0;
+  }
+  @media (max-width: 768px) {
+    .promotions-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+  <div class="promotions-container">
+    <div class="promotions-header">
+      <h1>Акции и скидки</h1>
+      <p>Специальные предложения для наших клиентов</p>
+    </div>
+    
+    <div class="promotions-grid">
+      <!-- Первая акция: Скидка на керамогранит -->
+      <div class="promotion-card">
+        <div class="promotion-image">
+          <img src="{% static 'mainapp/img/scidka.png' %}" alt="Скидка на керамогранит">
+        </div>
+        <div class="promotion-content">
+          <div class="promotion-date">01.03.2026 — 31.12.2026</div>
+          <h3 class="promotion-title">Скидка 15% на керамогранит</h3>
+          <p class="promotion-desc">При покупке керамогранита от 10 м² — скидка 15%. Акция действует на весь ассортимент.</p>
+          <a href="{% url 'catalog' %}" class="promotion-btn">Перейти в каталог</a>
+        </div>
+      </div>
+      
+      <!-- Вторая акция: Бесплатная доставка -->
+      <div class="promotion-card">
+        <div class="promotion-image">
+          <img src="{% static 'mainapp/img/dostavka.png' %}" alt="Бесплатная доставка">
+        </div>
+        <div class="promotion-content">
+          <div class="promotion-date">Постоянная акция</div>
+          <h3 class="promotion-title">Бесплатная доставка от 50 000 ₽</h3>
+          <p class="promotion-desc">При заказе на сумму от 50 000 рублей — доставка бесплатно по Москве и области.</p>
+          <a href="{% url 'catalog' %}" class="promotion-btn">Подробнее</a>
+        </div>
+      </div>
+      
+      <!-- Третья акция: Летняя распродажа -->
+      <div class="promotion-card">
+        <div class="promotion-image">
+          <img src="{% static 'mainapp/img/rasprodaja.png' %}" alt="Летняя распродажа">
+        </div>
+        <div class="promotion-content">
+          <div class="promotion-date">01.06.2026 — 31.08.2026</div>
+          <h3 class="promotion-title">Летняя распродажа плитки</h3>
+          <p class="promotion-desc">Скидки до 30% на коллекции плитки. Успейте купить по выгодным ценам!</p>
+          <a href="{% url 'catalog' %}" class="promotion-btn">Выбрать плитку</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
